@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useMemo, type FormEvent } from 'react';
 import Lightbox from '../components/Lightbox';
 import { SUPPORT_EMAIL, TERMS_VERSION } from '../legal';
+import { APP_URL, LAUNCH_DATE, useLaunched } from '../launch';
 
-const TARGET_DATE = new Date('2026-11-28T18:00:00+01:00');
 const SHOTS = [
     { src: '/pic2.png', w: 1320, h: 2868, alt: 'Ořezávání profilové fotky v aplikaci QeroChat', title: 'Profilovka podle tebe', text: 'Fotku si upravíš přímo v aplikaci.' },
     { src: '/pic1.png', w: 1320, h: 2868, alt: 'Chat #pr*ce v aplikaci QeroChat', title: 'Více chatů s jedním člověkem', text: 'Rozděl své chaty podle toho, co v nich řešíte a tvořte přehlednou historii zpráv.' },
@@ -35,7 +35,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Home() {
     const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
-    const [showCountdown, setShowCountdown] = useState(() => TARGET_DATE.getTime() > Date.now());
+    const launched = useLaunched();
 
     const [email, setEmail] = useState('');
     const [agreeTerms, setAgreeTerms] = useState(false);
@@ -57,14 +57,9 @@ export default function Home() {
     useEffect(() => setShotIndex(null), [isMobileShots]);
 
     useEffect(() => {
+        if (launched) return;
         const tick = () => {
-            const diff = TARGET_DATE.getTime() - Date.now();
-            if (diff <= 0) {
-                setShowCountdown(false);
-                clearInterval(timer);
-                return;
-            }
-            setShowCountdown(true);
+            const diff = Math.max(0, LAUNCH_DATE.getTime() - Date.now());
             setTimeLeft({
                 days: String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0'),
                 hours: String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0'),
@@ -75,13 +70,13 @@ export default function Home() {
         const timer = setInterval(tick, 1000);
         tick();
         return () => clearInterval(timer);
-    }, []);
+    }, [launched]);
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         setMessage({ type: '', text: '' });
 
-        const cleanEmail = email.trim();
+        const cleanEmail = email.trim().toLowerCase();
         if (!EMAIL_RE.test(cleanEmail)) {
             setMessage({ type: 'err', text: 'Zadej platný e-mail.' });
             return;
@@ -149,7 +144,12 @@ export default function Home() {
                 <h1>QeroChat<span>.</span></h1>
                 <p>Moderní chat od hráčů pro hráče. Soustředíme se na to podstatné: jednoduchost, dobré funkce a vše na jednom místě.</p>
 
-                {showCountdown && (
+                {launched ? (
+                    <div className="live-badge" role="status">
+                        <span className="live-dot" aria-hidden="true" />
+                        Beta běží – pozvánky posíláme postupně e-mailem
+                    </div>
+                ) : (
                     <div className="countdown-wrapper">
                         <div className="countdown-label">Beta se otevře za</div>
                         <div className="countdown">
@@ -162,17 +162,34 @@ export default function Home() {
                 )}
 
                 <div className="hero-cta">
-                    <button className="btn-gradient" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
-                    <button className="btn-ghost" onClick={() => scrollTo('funkce')}>Prozkoumat funkce</button>
+                    {launched ? (
+                        <>
+                            <a className="btn-gradient" href={APP_URL}>Otevřít aplikaci</a>
+                            <button className="btn-ghost" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
+                        </>
+                    ) : (
+                        <>
+                            <button className="btn-gradient" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
+                            <button className="btn-ghost" onClick={() => scrollTo('funkce')}>Prozkoumat funkce</button>
+                        </>
+                    )}
                 </div>
             </header>
 
             <section id="beta">
                 <h2 className="section-title">Připoj se do <span>bety</span></h2>
-                <p className="section-sub">Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.</p>
+                <p className="section-sub">
+                    {launched
+                        ? 'Beta už běží. Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.'
+                        : 'Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.'}
+                </p>
                 <form className="join-card" onSubmit={handleSubmit} noValidate>
                     <h3>Zajisti si místo ve frontě</h3>
-                    <p className="sub">První vlna pozvánek odletí <b>28. listopadu v 18:00</b>. Čím dříve se zapíšeš, tím výše ve frontě budeš.</p>
+                    {launched ? (
+                        <p className="sub">Pozvánky posíláme postupně podle pořadí zápisu. Čím dříve se zapíšeš, tím dřív se dostaneš dovnitř.</p>
+                    ) : (
+                        <p className="sub">První vlna pozvánek odletí <b>28. listopadu v 18:00</b>. Čím dříve se zapíšeš, tím výše ve frontě budeš.</p>
+                    )}
 
                     <div className="join-row">
                         <input
@@ -226,9 +243,16 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <p className="join-note bonus">
-                        Bonus: Pokud se zaregistruješ před skončením odpočtu, získáš doživotní odznak „Podporovatel od počátku“.
-                    </p>
+                    {/* Odznak slibujeme jen do konce odpočtu – potom už nabídka neplatí */}
+                    {launched ? (
+                        <p className="join-note">
+                            Už máš pozvánku? <a href={APP_URL}>Přihlas se v aplikaci →</a>
+                        </p>
+                    ) : (
+                        <p className="join-note bonus">
+                            Bonus: Pokud se zaregistruješ před skončením odpočtu, získáš doživotní odznak „Podporovatel od počátku“.
+                        </p>
+                    )}
 
                     {message.text && (
                         <div className={`form-msg ${message.type}`} role="status" aria-live="polite">
@@ -307,6 +331,17 @@ export default function Home() {
                         <div className="role">Správce sítě</div>
                         <p>Web se nenačte?</p>
                         <p>Pravděpodobně jeho práce. 😡</p>
+                    </div>
+                    <div className="member">
+                        <div className="av">P</div>
+                        <div className="member-header">
+                            <b>Petr</b>
+                            <a href="https://www.instagram.com/petosek_v/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram – Petr">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+                            </a>
+                        </div>
+                        <div className="role">2D Grafik</div>
+                        <p>Už 5x mu spadl Photoshop a ty tu grafiku beztak neoceníš. 😭</p>
                     </div>
                 </div>
             </section>

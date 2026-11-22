@@ -1,8 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
+import { APP_URL, useLaunched } from '../launch';
 
 export default function Navbar() {
     const location = useLocation();
     const isHome = location.pathname === '/';
+    const launched = useLaunched();
 
     return (
         <nav>
@@ -26,11 +28,13 @@ export default function Navbar() {
                 </Link>
             )}
 
-            {isHome && (
+            {isHome && (launched ? (
+                <a className="btn-gradient" href={APP_URL}>Otevřít aplikaci</a>
+            ) : (
                 <button className="btn-gradient" onClick={() => document.getElementById('beta')?.scrollIntoView({ behavior: 'smooth' })}>
                     Chci do bety
                 </button>
-            )}
+            ))}
         </nav>
     );
 }

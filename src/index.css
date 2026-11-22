@@ -88,6 +88,15 @@ nav .btn-gradient { margin-left: auto; padding: 9px 16px; font-size: 14px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
 .countdown-wrapper { margin: 0 0 44px; }
+
+/* Po spuštění bety místo odpočtu */
+.live-badge {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 40px;
+  padding: 12px 20px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
+  font-size: 15px; font-weight: 600; color: var(--text);
+}
+.live-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: #3ecf6e; }
+.join-note a { color: var(--accent); font-weight: 600; }
 .countdown-label { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
 .countdown { display: inline-flex; gap: 28px; flex-wrap: wrap; justify-content: center; padding: 20px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .countdown-box { min-width: 64px; }
@@ -177,7 +186,9 @@ section {
 .about-card p + p { margin-top: 14px; }
 .about-card b { color: var(--text); }
 
-.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 20px; }
+/* flex místo gridu: karta, která zbude sama v řádku, je uprostřed */
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.team .member { flex: 0 1 300px; min-width: 240px; }
 .member { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; transition: border-color .2s, transform .2s; display: flex; flex-direction: column; align-items: center; }
 .member .av {
   width: 72px; height: 72px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line-strong);
