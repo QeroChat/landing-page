@@ -8,7 +8,7 @@ export default function Conditions() {
 
             <h2>1. Úvod</h2>
             <p>Správcem osobních údajů a těchto podmínek používání („Podmínky") ve smyslu Nařízení GDPR je <b>Robert Darvaš</b>, e-mail: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>, tel.: <a href="tel:+420606419436">+420 606 419 436</a> (dále jen „správce", „my" nebo „nám").</p>
-            <p>Registrací do beta programu s podmínkami souhlasíte a zavazujete se jimi řídit. Pokud s něčím zde nesouhlasíte, neregistrujte se.</p>
+            <p>Zápisem do beta programu s podmínkami souhlasíte a zavazujete se jimi řídit. Pokud s něčím zde nesouhlasíte, neregistrujte se.</p>
 
             <div className="warning">
                 <b>⚠️ Důležité upozornění pro beta verzi:</b> Služba je ve vývoji a je poskytována „jak je". Data mohou být kdykoliv smazána, služba může být nedostupná a mohou se vyskytnout chyby. Nepoužívejte citlivé údaje ani hesla, která používáte jinde. Pokud se aplikace dokončí a dočká oficiálního vydání, všechna data z beta verze budou smazána (o tom vás budeme informovat e-mailem).
@@ -16,34 +16,32 @@ export default function Conditions() {
 
             <h2 id="gdpr">2. Zpracování osobních údajů (GDPR)</h2>
             <h3>2.1 Jaké údaje zpracováváme?</h3>
-            <p>Zatím běží jen tento web a zápis do beta programu. Aplikace QeroChat ještě spuštěná není, proto údaje níže dělíme na ty, které zpracováváme už teď, a ty, které začneme zpracovávat až po spuštění aplikace.</p>
-            <p><b>Při návštěvě webu</b> (qero.chat a jeho subdomény):</p>
+            <p><b>Při návštěvě webu a aplikace</b> (qero.chat, app.qero.chat a další subdomény):</p>
             <ul>
-                <li><b>IP adresu a technické údaje požadavku</b> (čas, navštívená adresa, typ prohlížeče) - server je automaticky zapisuje do svých záznamů (logů). Slouží jen k ochraně proti útokům a zneužití (např. omezení počtu požadavků) a k řešení technických problémů.</li>
+                <li><b>IP adresu a technické údaje požadavku</b> (čas, navštívená adresa, typ prohlížeče) - server je automaticky zapisuje do svých záznamů (logů). Slouží jen k ochraně proti útokům a zneužití a k řešení technických problémů.</li>
             </ul>
-            <p><b>Při zápisu do beta programu</b> (formulář na webu) zpracováváme:</p>
+            <p><b>Při zápisu do beta programu</b> (formulář na webu):</p>
             <ul>
                 <li><b>E-mail</b> - abychom vám mohli poslat potvrzení a pozvánku do aplikace.</li>
                 <li><b>Volbu zasílání novinek</b> - zda chcete dostávat e-maily o vývoji projektu.</li>
-                <li><b>Informace o souhlasu</b> - že jste souhlasil s podmínkami a potvrdil splnění věkové hranice, s jakou verzí podmínek a kdy.</li>
+                <li><b>Informace o souhlasu</b> - souhlas s podmínkami a potvrzení věkové hranice, verzi podmínek a čas zápisu.</li>
+                <li><b>Čas odeslání pozvánky</b> - abychom věděli, komu už pozvánka odešla.</li>
             </ul>
             <p>E-mail a souhlas s podmínkami jsou pro zápis do bety nutné, bez nich se zapsat nelze. Odběr novinek je nepovinný.</p>
             <p><b>Když nám napíšete</b> na {SUPPORT_EMAIL} nebo zavoláte, zpracováváme vaši adresu či číslo a obsah zprávy, abychom vám mohli odpovědět.</p>
-            <p><b>Po spuštění aplikace</b> budeme při používání účtu zpracovávat tyto údaje:</p>
+            <p><b>V aplikaci</b> zpracováváme k vašemu účtu:</p>
             <ul>
-                <li><b>E-mail</b> - slouží k identifikaci vlastníka účtu, v případě ztráty hesla a i jako prostředek k přidávání lidí do přátel v samotné aplikaci.</li>
-                <li><b>Jméno/Přezdívka</b> - slouží k identifikaci uživatele, tak aby všichni ostatní věděli, s kým si zrovna píšou.</li>
-                <li><b>Heslo</b> - slouží jako přístupový údaj k účtu. Heslo ukládáme jenom v hashované podobě a ani my se k jeho původní podobě nedostaneme.</li>
-                <li><b>IP adresu</b> - k ochraně proti zneužití (omezení počtu pokusů o přihlášení) a v serverových záznamech stejně jako u webu. Do databáze ji neukládáme.</li>
-                <li><b>Záznamy o činnosti účtu</b> - například registrace, přihlášení a změny účtu. Slouží k zabezpečení služby a k řešení incidentů.</li>
-            </ul>
-            <p>Dále při běžném používání aplikace (po jejím spuštění):</p>
-            <ul>
-                <li><b>Profilová fotka</b> - slouží k odlišení vašeho účtu od ostatních. Není povinné nahrávat, pokud nic nenahrajete, systém využije předpřipravenou.</li>
-                <li><b>Bannerová fotka</b> - slouží k odlišení vašeho účtu od ostatních. Není povinné nahrávat, pokud nic nenahrajete, systém využije předpřipravenou.</li>
-                <li><b>Stav a textový status</b> - zda jste online a text, který si sami nastavíte. Vidí ho vaši přátelé v aplikaci.</li>
-                <li><b>Vámi vytvořený obsah</b> - v našem případě se jedná o vámi napsané zprávy v chatech, nahrané obrázky a informace o kanálech, které jste vytvořili.</li>
-                <li><b>Seznam přátel a blokovaných uživatelů</b> - aby aplikace věděla, s kým si můžete psát.</li>
+                <li><b>E-mail</b> - identifikace vlastníka účtu, přihlášení a obnova hesla.</li>
+                <li><b>Jméno/Přezdívka</b> - aby ostatní věděli, s kým si píšou.</li>
+                <li><b>Kód přítele</b> - náhodný kód, podle kterého si vás ostatní přidají do přátel. Vidíte ho jen vy, sdílíte ho, s kým chcete, a kdykoliv si můžete vygenerovat nový (starý tím přestane platit).</li>
+                <li><b>Heslo</b> - k ověření vlastnictví účtu. Ukládáme v hashované podobě, to znamená, že ani my vaše heslo nevíme.</li>
+                <li><b>Profilová fotka a banner</b> - je v rámci aplikace nepovinné. Pokud nic nenahrajete, aplikace použije výchozí.</li>
+                <li><b>Stav a textový status</b> - slouží k oznámení přátelům, že jste online a mohou vám napsat. Pokud se vám nelíbí automatické přiřazování, můžete ho změnit např. na OFFLINE. Textový status je prvek pro upravitelnost vašeho profilu.</li>
+                <li><b>Vámi vytvořený obsah</b> - zprávy v chatech a názvy a ikony chatů, které jste vytvořili.</li>
+                <li><b>Přátelé, žádosti o přátelství a blokace</b> - aby aplikace věděla, s kým si můžete psát. Po přijetí pozvánky do bety vás automaticky přidáme do přátel s autorem projektu, abyste měli kam psát dotazy a nahlášení chyb.</li>
+                <li><b>Stav přečtení chatů</b> - kdy jste který chat naposledy otevřeli, abychom vám mohli ukázat počet nepřečtených zpráv.</li>
+                <li><b>Jednorázové odkazy</b> - pozvánka do bety, obnova hesla a potvrzení nového e-mailu. Ukládáme jen jejich otisk (hash), u změny e-mailu i novou adresu (šifrovaně).</li>
+                <li><b>Záznamy o činnosti účtu</b> - přihlášení, přijetí pozvánky, změna hesla nebo e-mailu (včetně původní a nové adresy), žádost o obnovu hesla, nahrání souboru a smazání účtu. Slouží k zabezpečení služby a řešení incidentů.</li>
             </ul>
             <p>Nedochází k automatizovanému rozhodování ani profilování ve smyslu čl. 22 GDPR.</p>
 
@@ -51,55 +49,66 @@ export default function Conditions() {
             <p>Zpracování vašich osobních údajů probíhá na základě následujících právních titulů:</p>
             <ul>
                 <li><b>Souhlas (čl. 6(1)(a) GDPR)</b> - zasílání e-mailů s novinkami (jen pokud jste ho zaškrtli).</li>
-                <li><b>Plnění smlouvy (čl. 6(1)(b) GDPR)</b> - zápis do bety a zaslání pozvánky, po spuštění aplikace provoz účtu, autentizace, zasílání zpráv a dobrovolně nahrané profilové a bannerové fotky.</li>
-                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
+                <li><b>Plnění smlouvy (čl. 6(1)(b) GDPR)</b> - zápis do bety a zaslání pozvánky, provoz účtu, přihlášení, posílání zpráv, zobrazení stavu přátelům a dobrovolně nahrané profilové fotky, bannery a ikony chatů.</li>
+                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy, omezení počtu požadavků, záznamy o činnosti účtu), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
             </ul>
 
             <h3>2.3 Doba uchování vašich dat</h3>
-            <p>Údaje účtu ukládáme do doby, než požádáte o odstranění účtu.</p>
-            <p>Zápis do beta programu (e-mail a volbu novinek) uchováváme do konce beta testu, nebo dokud nás nepožádáte o jeho smazání. Souhlas se zasíláním novinek můžete odvolat kdykoli a po odvolání vám je přestaneme posílat.</p>
-            <p>Serverové záznamy (logy) s IP adresou mažeme automaticky po 14 dnech.</p>
-            <p>Záznamy o činnosti účtu (po spuštění aplikace) mažeme po 90 dnech.</p>
-            <p>E-maily, které nám pošlete na podporu, uchováváme po dobu vyřízení vaší žádosti a poté nejdéle 1 rok (kdyby se problém opakoval). Pak je mažeme.</p>
-            <p>Pamatujte ale na jednu věc: když si smažete účet, vaše odeslané zprávy ve společných chatech zůstanou (aby dávala konverzace ostatním dál smysl). Váš profil od nich ale bude trvale odpojen a zobrazíte se u nich pouze jako „Smazaný uživatel“.</p>
-            <p>V případě beta testu budou data smazána také tehdy, pokud se aplikace dočká oficiálního vydání. O této akci bychom vás však dostatečně předem upozornili pomocí e-mailu, nebo v samotné aplikaci.</p>
+            <ul>
+                <li><b>Účet</b> - do doby, než ho smažete (v nastavení aplikace), nebo nás o smazání požádáte.</li>
+                <li><b>Zápis do beta programu</b> - do konce beta testu, do smazání vašeho účtu, nebo dokud nás nepožádáte o jeho smazání. Souhlas se zasíláním novinek můžete odvolat kdykoli.</li>
+                <li><b>Nahrané obrázky</b> (profilová fotka, banner, ikona chatu) - když je nahradíte, odstraníte nebo smažete účet či chat, smažeme je i z úložiště, zpravidla hned, nejpozději do 2 dnů. Stejně mažeme obrázky, které jste nahráli, ale nikde nepoužili.</li>
+                <li><b>Jednorázové odkazy</b> - platí 15 minut (obnova hesla), 30 minut (potvrzení e-mailu), nebo 7 dní (pozvánka) a po vypršení je do hodiny mažeme.</li>
+                <li><b>Záznamy o činnosti účtu</b> - automaticky mažeme po 90 dnech.</li>
+                <li><b>Serverové záznamy (logy) s IP adresou</b> - automaticky mažeme po 14 dnech.</li>
+                <li><b>E-maily na podporu</b> - po dobu vyřízení žádosti a poté nejdéle 1 rok (kdyby se problém opakoval).</li>
+            </ul>
+            <p><b>Co se stane při smazání účtu:</b> jméno, e-mail, heslo, profilovou fotku, banner, status a odznaky okamžitě odstraníme, stejně jako žádosti o přátelství, jednorázové odkazy a zápis do bety. Ze všech zařízení vás odhlásíme. Vaše odeslané zprávy ve společných chatech ale zůstanou, aby konverzace dávala ostatním dál smysl. Váš profil od nich bude trvale odpojen a zobrazíte se u nich jen jako „Smazaný uživatel“. Společné chaty včetně názvu a ikony zůstanou i druhému účastníkovi.</p>
+            <p>V případě beta testu budou data smazána také tehdy, pokud se aplikace dočká oficiálního vydání. O tom vás dostatečně předem upozorníme e-mailem nebo přímo v aplikaci.</p>
 
             <h3>2.4 Kdo má k údajům přístup?</h3>
-            <p>K údajům má přístup pouze náš tým. Údaje jsou uloženy na našich serverech v ČR. Výjimkou jsou e-maily, které pro nás jako zpracovatelé podle čl. 28 GDPR zajišťují externí poskytovatelé:</p>
+            <p>K údajům májí přístup pouze někteří členové našeho týmu. Zejména se jedná o hlavního vývojáře a správce sítě. Údaje (včetně nahraných obrázků) jsou uloženy na našich serverech v ČR. Výjimkou jsou e-maily, které pro nás jako zpracovatelé podle čl. 28 GDPR zajišťují externí poskytovatelé:</p>
             <ul>
-                <li><b>Mailgun</b> - odesílá automatické e-maily. Dostává jen adresu příjemce a obsah e-mailu.</li>
+                <li><b>Mailgun</b> - odesílá automatické e-maily (potvrzení zápisu, pozvánky, obnova hesla, potvrzení e-mailu). Dostává jen adresu příjemce a obsah e-mailu.</li>
                 <li><b>Seznam.cz</b> - provozuje naši schránku podpory {SUPPORT_EMAIL}. Ukládá e-maily, které nám pošlete, a naše odpovědi.</li>
             </ul>
-            <p>Další výjimkou jsou přihlášky do týmu, které sbíráme přes Google Forms (viz 2.10.).</p>
+            <p>Ostatní uživatelé vidí jen to, co je potřeba pro správné fungování aplikace: vaši přezdívku, fotku, banner, odznaky, stav a status vidí přátelé, zprávy vidí jen účastníci daného chatu. Váš e-mail ostatním uživatelům nezobrazujeme a nikdo vás podle něj v aplikaci nemůže vyhledat.</p>
+            <p>Další výjimkou jsou přihlášky do týmu, které sbíráme přes Google Forms (viz 2.10).</p>
 
             <h3>2.5 Vaše práva</h3>
             <p>Vy jakožto uživatel aplikace QeroChat máte právo na:</p>
             <ul>
                 <li><b>Přístup:</b> kdykoliv si můžete vyžádat kopii vašich dat.</li>
-                <li><b>Opravu:</b> můžete chtít změnit své údaje a to i u těch, které nejsou snadno změnitelné v rozhraní aplikace.</li>
-                <li><b>Výmaz:</b> kdykoliv můžete požádat o smazání svých údajů. Smažeme vše, co nemusíme nebo nesmíme uchovat. Výjimkou jsou zprávy, které jste poslali do společných chatů (viz 2.3) - ty zůstanou bez vazby na váš profil.</li>
+                <li><b>Opravu:</b> většinu údajů (přezdívku, fotku, banner, status, heslo, e-mail) změníte sami v nastavení aplikace. O opravu ostatních nás můžete požádat.</li>
+                <li><b>Výmaz:</b> účet můžete kdykoliv smazat sami v nastavení aplikace, nebo nás o smazání údajů požádat. Smažeme vše, co nemusíme nebo nesmíme uchovat (viz 2.3). Výjimkou jsou zprávy, které jste poslali do společných chatů - ty zůstanou bez vazby na váš profil.</li>
                 <li><b>Omezení zpracování:</b> v případech podle čl. 18 GDPR (např. když napadnete přesnost údajů) můžete požádat, abychom vaše údaje jen uchovávali a jinak s nimi do vyřešení věci nepracovali.</li>
-                <li><b>Přenositelnost:</b> údaje, které jste nám sami poskytli a které zpracováváme na základě souhlasu nebo smlouvy, vám na požádání pošleme ve strojově čitelném formátu (nejčastěji .json), po spuštění aplikace včetně nahraných obrázků.</li>
+                <li><b>Přenositelnost:</b> údaje, které jste nám sami poskytli a které zpracováváme na základě souhlasu nebo smlouvy, vám na požádání pošleme ve strojově čitelném formátu (nejčastěji .json), včetně nahraných obrázků.</li>
                 <li><b>Námitku (čl. 21 GDPR):</b> kdykoliv můžete vznést námitku proti zpracování, které provádíme na základě oprávněného zájmu (zabezpečení služby). Zpracování pak ukončíme, pokud nedoložíme závažné důvody, které převažují nad vašimi zájmy.</li>
-                <li><b>Odvolání souhlasu:</b> souhlas se zasíláním novinek můžete kdykoliv odvolat e-mailem. Odvolání nemá vliv na váš účet. Pokud chcete ukončit i účet, požádejte o jeho smazání (právo na výmaz).</li>
+                <li><b>Odvolání souhlasu:</b> souhlas se zasíláním novinek můžete kdykoliv odvolat e-mailem. Odvolání nemá vliv na váš účet. Pokud chcete ukončit i účet, smažte ho v nastavení, nebo požádejte o jeho smazání (právo na výmaz).</li>
                 <li><b>Podání stížnosti:</b> máte právo podat stížnost u Úřadu pro ochranu osobních údajů (ÚOOÚ), pokud se domníváte, že zpracování vašich dat probíhá v rozporu se zákonem.</li>
             </ul>
 
             <h3>2.6 Jak mohu svá práva uplatnit?</h3>
-            <p>Svá práva můžete uplatnit kontaktováním našeho týmu na e-mailu <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Pro ušetření našeho i vašeho času, vždy piště z e-mailu, který máte u účtu uvedený.</p>
+            <p>Svá práva můžete uplatnit kontaktováním našeho týmu na e-mailu <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Pro ušetření našeho i vašeho času pište vždy z e-mailu, který máte u účtu uvedený.</p>
             <p>Na žádosti nejčastěji odpovídáme do 2 až 3 dnů, nejpozději však do jednoho měsíce od jejich obdržení. Jen ve výjimečných případech (složitá žádost nebo velký počet žádostí) můžeme lhůtu prodloužit o další dva měsíce. O tom vás vždy informujeme do jednoho měsíce i s důvodem.</p>
             <p>Pokud by nastal případ, kdy by data musela být smazána manuálně, informujeme vás o tom a data smažeme také v této lhůtě.</p>
 
             <h3>2.7 Zabezpečení</h3>
-            <p>Vaši bezpečnost při používání našich služeb řešíme standardními postupy jako je HTTPS, ukládání hesla v hashované podobě a rate limiting.</p>
-            <p>Ovšem nikdo vám nemůže zaručit 100% bezpečí, a tedy ani my ne.</p>
+            <ul>
+                <li><b>Šifrované spojení</b> - veškerá komunikace s webem i aplikací probíhá přes HTTPS a zabezpečený WebSocket.</li>
+                <li><b>Šifrované ukládání</b> - zprávy, názvy chatů, textový status, záznamy o činnosti účtu a údaje v jednorázových odkazech ukládáme na serveru šifrovaně.</li>
+                <li><b>Hesla</b> - ukládáme jen jako hash.</li>
+                <li><b>Ochrana proti zneužití</b> - omezení počtu požadavků (rate limiting) a jednorázové odkazy s krátkou platností.</li>
+            </ul>
+            <p>Zprávy <b>nejsou</b> šifrované end-to-end. Server je musí umět dešifrovat, aby je mohl doručit druhé straně. <b>Proto do chatu nepište hesla ani jiné citlivé údaje.</b></p>
+            <p>Nikdo vám nemůže zaručit 100% bezpečí, a tedy ani my ne. Pokud zjistíme únik osobních údajů, který by pro vás mohl představovat vysoké riziko, budeme vás bez zbytečného odkladu informovat.</p>
 
             <h3>2.8 Cookies a úložiště v prohlížeči</h3>
             <p>Naše služby neobsahují žádné cookies třetí strany pro monitorování návštěvnosti, nebo zobrazování reklam.</p>
             <p>Pro fungování aplikace využíváme následující úložiště v prohlížeči:</p>
             <ul>
                 <li><b>Session storage</b> - přihlašovací token a základní údaje vašeho profilu pro aktuální relaci (data jsou smazána po zavření prohlížeče).</li>
-                <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě") a zvolený motiv vzhledu (data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení).</li>
+                <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě“), zvolený motiv vzhledu a seznam webů, u kterých jste zaškrtli, že se vás už nemáme ptát před otevřením odkazu. Data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení.</li>
             </ul>
             <p>Webová stránka qero.chat sama nic neukládá. Úložiště v aplikaci je technicky nezbytné pro její fungování (§ 89 odst. 3 zákona o elektronických komunikacích), a proto k němu váš souhlas nepotřebujeme.</p>
 
@@ -152,7 +161,7 @@ export default function Conditions() {
             <p>Vše od kódu po loga a texty patří nám. Tím, že nahrajete svoji profilovou fotku, banner, nebo ikonku chatu, nám dáváte bezúplatnou licenci tento obsah uložit a zobrazovat ostatním uživatelům, a to jen pro účely provozu služby a jen do doby, než ho smažete nebo zrušíte účet.</p>
 
             <h3>3.7 Změny podmínek</h3>
-            <p>Podmínky můžeme přiměřeně změnit. O změně vás upozorníme e-mailem alespoň 14 dní předem (u změn nutných ze zákona nebo kvůli bezpečnosti i dříve). Pokud se změnou nesouhlasíte, můžete ji odmítnout a zápis do bety nebo účet zrušit - stačí nám napsat na {SUPPORT_EMAIL}. Aktuální znění vždy najdete na této stránce.</p>
+            <p>Podmínky můžeme přiměřeně měnit (nové funkce, zákon, bezpečnost). O podstatných změnách vašich práv, nebo povinností vás informujeme e-mailem alespoň 14 dní předem. Kdo nesouhlasí, může do té doby zrušit účet, nebo zápis do bety na {SUPPORT_EMAIL}, jinak změna platí od data účinnosti. Drobné úpravy jen zveřejníme zde s datem aktualizace. Změny nutné kvůli zákonu, nebo bezpečnosti mohou platit dříve.</p>
 
             <h3>3.8 Řešení sporů</h3>
             <p>Jakékoliv spory řešte zejména prostřednictvím e-mailové komunikace s námi. Tyto podmínky se řídí právem České republiky, a tak v případě nouze máte plné právo využít soudní cestu.</p>
