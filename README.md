@@ -6,9 +6,6 @@
 - View photos directly from the app<br>
 - The “Team” section and FAQ<br>
 
-<h4>TODO:</h4>
-- Prepare the page for the beta test launch
-
 <h3 align="center">Written by Rob24Dev with ❤️ and Claude AI</h3>
 
 

@@ -62,6 +62,7 @@ export default function Conditions() {
                 <li><b>Záznamy o činnosti účtu</b> - automaticky mažeme po 90 dnech.</li>
                 <li><b>Serverové záznamy (logy) s IP adresou</b> - automaticky mažeme po 14 dnech.</li>
                 <li><b>E-maily na podporu</b> - po dobu vyřízení žádosti a poté nejdéle 1 rok (kdyby se problém opakoval).</li>
+                <li><b>Zálohy</b> - běží v rotaci, to znamená, že se staré zálohy postupně nahrazují za nové. Doba rotace je aktuálně 4 dny.</li>
             </ul>
             <p><b>Co se stane při smazání účtu:</b> jméno, e-mail, heslo, profilovou fotku, banner, status a odznaky okamžitě odstraníme, stejně jako žádosti o přátelství, jednorázové odkazy a zápis do bety. Ze všech zařízení vás odhlásíme. Vaše odeslané zprávy ve společných chatech ale zůstanou, aby konverzace dávala ostatním dál smysl. Váš profil od nich bude trvale odpojen a zobrazíte se u nich jen jako „Smazaný uživatel“. Společné chaty včetně názvu a ikony zůstanou i druhému účastníkovi.</p>
             <p>V případě beta testu budou data smazána také tehdy, pokud se aplikace dočká oficiálního vydání. O tom vás dostatečně předem upozorníme e-mailem nebo přímo v aplikaci.</p>
