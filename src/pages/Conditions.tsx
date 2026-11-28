@@ -109,7 +109,7 @@ export default function Conditions() {
             <p>Pro fungování aplikace využíváme následující úložiště v prohlížeči:</p>
             <ul>
                 <li><b>Session storage</b> - přihlašovací token a základní údaje vašeho profilu pro aktuální relaci (data jsou smazána po zavření prohlížeče).</li>
-                <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě“), zvolený motiv vzhledu a seznam webů, u kterých jste zaškrtli, že se vás už nemáme ptát před otevřením odkazu. Data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení.</li>
+                <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě“), zvolený motiv vzhledu, zda jste prošli průvodcem v aplikaci a seznam webů, u kterých jste zaškrtli, že se vás už nemáme ptát před otevřením odkazu. Data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení.</li>
             </ul>
             <p>Webová stránka qero.chat sama nic neukládá. Úložiště v aplikaci je technicky nezbytné pro její fungování (§ 89 odst. 3 zákona o elektronických komunikacích), a proto k němu váš souhlas nepotřebujeme.</p>
 

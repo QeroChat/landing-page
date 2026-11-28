@@ -87,9 +87,6 @@ nav .btn-gradient { margin-left: auto; padding: 9px 16px; font-size: 14px; }
 .hero > p:not(.eyebrow) { max-width: 620px; color: var(--muted); font-size: 20px; margin: 24px 0 40px; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
-.countdown-wrapper { margin: 0 0 44px; }
-
-/* Po spuštění bety místo odpočtu */
 .live-badge {
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 40px;
   padding: 12px 20px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line);
@@ -97,18 +94,6 @@ nav .btn-gradient { margin-left: auto; padding: 9px 16px; font-size: 14px; }
 }
 .live-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: #3ecf6e; }
 .join-note a { color: var(--accent); font-weight: 600; }
-.countdown-label { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-.countdown { display: inline-flex; gap: 28px; flex-wrap: wrap; justify-content: center; padding: 20px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-.countdown-box { min-width: 64px; }
-.countdown-box .num { font-size: 48px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.countdown-box .label { font-size: 12px; color: var(--muted); margin-top: 6px; }
-.countdown-box + .countdown-box { padding-left: 28px; border-left: 1px solid var(--line); }
-@media (max-width: 500px) {
-  .countdown { gap: 12px; padding: 16px 18px; }
-  .countdown-box { min-width: 48px; }
-  .countdown-box + .countdown-box { padding-left: 12px; }
-  .countdown-box .num { font-size: 30px; }
-}
 
 section {
   max-width: var(--wrap); width: 100%; margin: 0 auto;
@@ -140,7 +125,6 @@ section {
 .form-msg.err { color: var(--danger); }
 .form-msg.ok { color: var(--ok); }
 .join-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
-.join-note.bonus { color: var(--text); padding: 12px 16px; background: var(--accent-soft); border: 1px solid rgba(229, 72, 77, .25); border-radius: var(--radius-sm); }
 
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; text-align: left; }
 .feature { padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, transform .2s; }
@@ -149,7 +133,6 @@ section {
 .feature b { display: block; margin-bottom: 8px; font-size: 19px; font-weight: 600; }
 .feature p { color: var(--muted); font-size: 16px; }
 
-/* ---------- Ukázky z aplikace: screenshoty v rámečku telefonu ---------- */
 .shots { display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 3vw, 40px); }
 .shot { margin: 0; flex: 0 1 260px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
 .shot-main { flex-basis: 300px; }
@@ -168,7 +151,6 @@ section {
 .shot figcaption b { display: block; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
 .shot figcaption span { color: var(--muted); font-size: 15px; }
 
-/* Mobil: vodorovný posun s přichytáváním, hlavní ukázka první */
 @media (max-width: 760px) {
   .shots {
     justify-content: flex-start; align-items: stretch; gap: 14px;
@@ -186,7 +168,6 @@ section {
 .about-card p + p { margin-top: 14px; }
 .about-card b { color: var(--text); }
 
-/* flex místo gridu: karta, která zbude sama v řádku, je uprostřed */
 .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 .team .member { flex: 0 1 300px; min-width: 240px; }
 .member { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; transition: border-color .2s, transform .2s; display: flex; flex-direction: column; align-items: center; }
@@ -270,7 +251,6 @@ section[id], h2[id] { scroll-margin-top: 88px; }
   }
 }
 
-/* ---------- Zvětšený náhled fotky ---------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center; gap: 16px;

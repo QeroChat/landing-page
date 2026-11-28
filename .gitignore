@@ -8,11 +8,8 @@
 /.vite/
 /build/
 .env
-.env.local
 .env.development
-.env.test.local
 .env.production
-!.env.example
 .DS_Store
 .DS_Store?
 ._*

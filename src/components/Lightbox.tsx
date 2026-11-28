@@ -36,7 +36,6 @@ export default function Lightbox({ images, index, onClose, onChange }: Props) {
             else if (e.key === 'ArrowRight') onChange((index + 1) % images.length);
             else if (e.key === 'ArrowLeft') onChange((index - 1 + images.length) % images.length);
             else if (e.key === 'Tab') {
-                // Fokus zůstává uvnitř náhledu
                 const items = document.querySelectorAll<HTMLElement>('.lightbox button');
                 if (items.length === 0) return;
                 const first = items[0], last = items[items.length - 1];

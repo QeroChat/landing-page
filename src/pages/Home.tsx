@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, type FormEvent } from 'react';
 import Lightbox from '../components/Lightbox';
 import { SUPPORT_EMAIL, TERMS_VERSION } from '../legal';
-import { APP_URL, LAUNCH_DATE, useLaunched } from '../launch';
+import { APP_URL } from '../config';
 
 const SHOTS = [
     { src: '/pic2.png', w: 1320, h: 2868, alt: 'Ořezávání profilové fotky v aplikaci QeroChat', title: 'Profilovka podle tebe', text: 'Fotku si upravíš přímo v aplikaci.' },
@@ -9,11 +9,9 @@ const SHOTS = [
     { src: '/pic3.png', w: 1320, h: 2868, alt: 'Nastavení profilu v aplikaci QeroChat', title: 'Upravení profilu', text: 'Nechybí změna profilovky, banneru, jména a to vše na jednom místě.' },
 ];
 
-/* Hlavní ukázka: na desktopu uprostřed, na mobilu (posuvný pás) první */
 const MAIN_SHOT = 1;
 const MOBILE_SHOTS_QUERY = '(max-width: 760px)';
 
-/* Sleduje, jestli je okno v mobilní šířce (stejná hranice jako v CSS) */
 function useMediaQuery(query: string) {
     const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
     useEffect(() => {
@@ -21,7 +19,6 @@ function useMediaQuery(query: string) {
         const onChange = () => setMatches(mq.matches);
         onChange();
         mq.addEventListener('change', onChange);
-        // Pojistka: některé prostředí (emulace zařízení, starší WebView) událost change neposílají spolehlivě
         window.addEventListener('resize', onChange);
         return () => {
             mq.removeEventListener('change', onChange);
@@ -34,9 +31,6 @@ function useMediaQuery(query: string) {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Home() {
-    const [timeLeft, setTimeLeft] = useState({ days: '00', hours: '00', minutes: '00', seconds: '00' });
-    const launched = useLaunched();
-
     const [email, setEmail] = useState('');
     const [agreeTerms, setAgreeTerms] = useState(false);
     const [agreeAge, setAgreeAge] = useState(false);
@@ -46,31 +40,13 @@ export default function Home() {
     const [shotIndex, setShotIndex] = useState<number | null>(null);
     const closeShot = useCallback(() => setShotIndex(null), []);
     const isMobileShots = useMediaQuery(MOBILE_SHOTS_QUERY);
-    // Pořadí v galerii i v náhledu je stejné, takže první fotka na mobilu je v náhledu „1 / 3“
     const shots = useMemo(
         () => isMobileShots
             ? [SHOTS[MAIN_SHOT], ...SHOTS.filter((_, i) => i !== MAIN_SHOT)]
             : SHOTS,
         [isMobileShots],
     );
-    // Při přechodu mezi mobilem a desktopem se pořadí změní – otevřený náhled zavřeme
     useEffect(() => setShotIndex(null), [isMobileShots]);
-
-    useEffect(() => {
-        if (launched) return;
-        const tick = () => {
-            const diff = Math.max(0, LAUNCH_DATE.getTime() - Date.now());
-            setTimeLeft({
-                days: String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0'),
-                hours: String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0'),
-                minutes: String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0'),
-                seconds: String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0'),
-            });
-        };
-        const timer = setInterval(tick, 1000);
-        tick();
-        return () => clearInterval(timer);
-    }, [launched]);
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
@@ -144,52 +120,25 @@ export default function Home() {
                 <h1>QeroChat<span>.</span></h1>
                 <p>Moderní chat od hráčů pro hráče. Soustředíme se na to podstatné: jednoduchost, dobré funkce a vše na jednom místě.</p>
 
-                {launched ? (
-                    <div className="live-badge" role="status">
-                        <span className="live-dot" aria-hidden="true" />
-                        Beta běží – pozvánky posíláme postupně e-mailem
-                    </div>
-                ) : (
-                    <div className="countdown-wrapper">
-                        <div className="countdown-label">Beta se otevře za</div>
-                        <div className="countdown">
-                            <div className="countdown-box"><div className="num">{timeLeft.days}</div><div className="label">Dní</div></div>
-                            <div className="countdown-box"><div className="num">{timeLeft.hours}</div><div className="label">Hodin</div></div>
-                            <div className="countdown-box"><div className="num">{timeLeft.minutes}</div><div className="label">Minut</div></div>
-                            <div className="countdown-box"><div className="num">{timeLeft.seconds}</div><div className="label">Sekund</div></div>
-                        </div>
-                    </div>
-                )}
+                <div className="live-badge" role="status">
+                    <span className="live-dot" aria-hidden="true" />
+                    Beta běží – pozvánky posíláme postupně e-mailem
+                </div>
 
                 <div className="hero-cta">
-                    {launched ? (
-                        <>
-                            <a className="btn-gradient" href={APP_URL}>Otevřít aplikaci</a>
-                            <button className="btn-ghost" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
-                        </>
-                    ) : (
-                        <>
-                            <button className="btn-gradient" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
-                            <button className="btn-ghost" onClick={() => scrollTo('funkce')}>Prozkoumat funkce</button>
-                        </>
-                    )}
+                    <a className="btn-gradient" href={APP_URL}>Otevřít aplikaci</a>
+                    <button className="btn-ghost" onClick={() => scrollTo('beta')}>Připojit se do bety</button>
                 </div>
             </header>
 
             <section id="beta">
                 <h2 className="section-title">Připoj se do <span>bety</span></h2>
                 <p className="section-sub">
-                    {launched
-                        ? 'Beta už běží. Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.'
-                        : 'Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.'}
+                    Beta už běží. Zadej e-mail a jakmile se uvolní místo, pošleme ti pozvánku s přístupem do aplikace.
                 </p>
                 <form className="join-card" onSubmit={handleSubmit} noValidate>
                     <h3>Zajisti si místo ve frontě</h3>
-                    {launched ? (
-                        <p className="sub">Pozvánky posíláme postupně podle pořadí zápisu. Čím dříve se zapíšeš, tím dřív se dostaneš dovnitř.</p>
-                    ) : (
-                        <p className="sub">První vlna pozvánek odletí <b>28. listopadu v 18:00</b>. Čím dříve se zapíšeš, tím výše ve frontě budeš.</p>
-                    )}
+                    <p className="sub">Pozvánky posíláme postupně podle pořadí zápisu. Čím dříve se zapíšeš, tím dřív se dostaneš dovnitř.</p>
 
                     <div className="join-row">
                         <input
@@ -243,16 +192,9 @@ export default function Home() {
                         </div>
                     </div>
 
-                    {/* Odznak slibujeme jen do konce odpočtu – potom už nabídka neplatí */}
-                    {launched ? (
-                        <p className="join-note">
-                            Už máš pozvánku? <a href={APP_URL}>Přihlas se v aplikaci →</a>
-                        </p>
-                    ) : (
-                        <p className="join-note bonus">
-                            Bonus: Pokud se zaregistruješ před skončením odpočtu, získáš doživotní odznak „Podporovatel od počátku“.
-                        </p>
-                    )}
+                    <p className="join-note">
+                        Už máš pozvánku? <a href={APP_URL}>Přihlas se v aplikaci →</a>
+                    </p>
 
                     {message.text && (
                         <div className={`form-msg ${message.type}`} role="status" aria-live="polite">
