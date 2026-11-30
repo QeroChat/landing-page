@@ -26,7 +26,7 @@ export const RELEASES: Release[] = [
         title: 'První Hotfix & Nové odznaky',
         changes: [
             { type: 'new', area: 'app', text: 'Byly přidány nové odznaky: <b>Komunitní a Aktivní tester</b>, které získáváte za nahlašování bugů, nebo vymýšlení nápadů. Více informací už brzy na chystané Qero wiki. Přidáno s pomocí: <span class="credit">@Frosty_ejj</span>' },
-            { type: 'new', area: 'web', text: 'Přidán navbar(nabídka výběru stránek) na landing page pro mobily.' },
+            { type: 'new', area: 'web', text: 'Přidán navbar(nabídka výběru stránek) na landing page pro všechny zařízení.' },
             { type: 'improved', area: 'app', text: 'Ke kontaktům bylo přidáno jméno, aby se kontatky se stejnou profilovkou nepletly. Přidáno díky: <span class="credit">@PianoDev</span>' },
             { type: 'improved', area: 'app', text: 'Nově se vám box, do kterého píšete zprávu rozšiřuje, takže máte větší přehled o delších zprávách.' },
             { type: 'fixed', area: 'web', text: 'Bylo opraveno rozbité stylování na mobilu. '}
