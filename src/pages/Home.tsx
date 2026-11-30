@@ -163,8 +163,7 @@ export default function Home() {
                     <p className="registered-count">
                         <span className="pulse-dot" aria-hidden="true" />
                         <b>{registered}</b>
-                        <span>lidí nám dalo šanci. Budeš další?</span>
-                        <span className="rc-emoji">🤗</span>
+                        <span className="rc-text">lidí nám dalo šanci. Budeš další?&nbsp;<span className="rc-emoji">🤗</span></span>
                     </p>
                 )}
 

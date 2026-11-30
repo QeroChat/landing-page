@@ -5,6 +5,7 @@ import ScrollManager from './components/ScrollManager';
 import Home from './pages/Home';
 import Conditions from './pages/Conditions';
 import Recruitment from './pages/Recruitment';
+import Changelog from './pages/Changelog';
 
 function App() {
     return (
@@ -16,6 +17,7 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/conditions" element={<Conditions />} />
                     <Route path="/recruitment" element={<Recruitment />} />
+                    <Route path="/changelog" element={<Changelog />} />
                 </Routes>
             </main>
             <Footer />

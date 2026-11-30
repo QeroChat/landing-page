@@ -8,6 +8,7 @@ export default function Footer() {
             <div className="links">
                 <Link to="/conditions">Podmínky používání</Link>
                 <Link to="/conditions#gdpr">Zpracování osobních údajů</Link>
+                <Link to="/changelog">Changelog</Link>
             </div>
         </footer>
     );
