@@ -4,7 +4,7 @@
 
 - Sign up for the qero chat betatest<br>
 - View photos directly from the app<br>
-- The “Team” section and FAQ<br>
+- The Team,Changelog and FAQ section<br>
 
 <h3 align="center">Written by Rob24Dev with ❤️ and Claude AI</h3>
 
