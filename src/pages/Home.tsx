@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback, useMemo, type FormEvent } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, type FormEvent } from 'react';
 import Lightbox from '../components/Lightbox';
+import Turnstile, { CAPTCHA_MISSING, TURNSTILE_SITE_KEY, type TurnstileHandle } from '../components/Turnstile';
 import { SUPPORT_EMAIL, TERMS_VERSION } from '../legal';
-import { APP_URL } from '../config';
+import { APP_URL, REGISTERED_USERS } from '../config';
 
 const SHOTS = [
     { src: '/pic2.png', w: 1320, h: 2868, alt: 'Ořezávání profilové fotky v aplikaci QeroChat', title: 'Profilovka podle tebe', text: 'Fotku si upravíš přímo v aplikaci.' },
@@ -28,6 +29,30 @@ function useMediaQuery(query: string) {
     return matches;
 }
 
+function useCountUp(label: string) {
+    const match = label.match(/^(\d+)(.*)$/);
+    const target = match ? Number(match[1]) : 0;
+    const suffix = match ? match[2] : '';
+    const [value, setValue] = useState(() =>
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ? target : 0);
+
+    useEffect(() => {
+        if (!match || value === target) return;
+        const start = performance.now();
+        const duration = 1400;
+        let raf = 0;
+        const frame = (now: number) => {
+            const t = Math.min((now - start) / duration, 1);
+            setValue(Math.round(target * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) raf = requestAnimationFrame(frame);
+        };
+        raf = requestAnimationFrame(frame);
+        return () => cancelAnimationFrame(raf);
+    }, [target]);
+
+    return match ? `${value}${value === target ? suffix : ''}` : label;
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Home() {
@@ -36,7 +61,10 @@ export default function Home() {
     const [agreeAge, setAgreeAge] = useState(false);
     const [agreeNews, setAgreeNews] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [captchaToken, setCaptchaToken] = useState('');
+    const captchaRef = useRef<TurnstileHandle>(null);
     const [message, setMessage] = useState<{ type: 'ok' | 'err' | ''; text: string }>({ type: '', text: '' });
+    const registered = useCountUp(REGISTERED_USERS.trim());
     const [shotIndex, setShotIndex] = useState<number | null>(null);
     const closeShot = useCallback(() => setShotIndex(null), []);
     const isMobileShots = useMediaQuery(MOBILE_SHOTS_QUERY);
@@ -65,6 +93,10 @@ export default function Home() {
             setMessage({ type: 'err', text: 'Pro registraci musíš mít alespoň 15 let.' });
             return;
         }
+        if (TURNSTILE_SITE_KEY && !captchaToken) {
+            setMessage({ type: 'err', text: CAPTCHA_MISSING });
+            return;
+        }
 
         setIsSubmitting(true);
         try {
@@ -78,6 +110,7 @@ export default function Home() {
                     agreeTerms,
                     ageConfirmed: agreeAge,
                     termsVersion: TERMS_VERSION,
+                    captchaToken,
                 }),
             });
             const data: { message?: unknown } = await res.json().catch(() => ({}));
@@ -107,6 +140,7 @@ export default function Home() {
             });
         } finally {
             setIsSubmitting(false);
+            captchaRef.current?.reset();
         }
     };
 
@@ -124,6 +158,15 @@ export default function Home() {
                     <span className="live-dot" aria-hidden="true" />
                     Beta běží – pozvánky posíláme postupně e-mailem
                 </div>
+
+                {REGISTERED_USERS.trim() && (
+                    <p className="registered-count">
+                        <span className="pulse-dot" aria-hidden="true" />
+                        <b>{registered}</b>
+                        <span>lidí nám dalo šanci. Budeš další?</span>
+                        <span className="rc-emoji">🤗</span>
+                    </p>
+                )}
 
                 <div className="hero-cta">
                     <a className="btn-gradient" href={APP_URL}>Otevřít aplikaci</a>
@@ -191,6 +234,8 @@ export default function Home() {
                             <label htmlFor="agree-news">Chci dostávat e-maily o novinkách a vývoji projektu (nepovinné, odhlásit se můžu kdykoli e-mailem na {SUPPORT_EMAIL})</label>
                         </div>
                     </div>
+
+                    <Turnstile ref={captchaRef} action="beta_signup" theme="dark" onToken={setCaptchaToken} />
 
                     <p className="join-note">
                         Už máš pozvánku? <a href={APP_URL}>Přihlas se v aplikaci →</a>

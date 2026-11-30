@@ -93,6 +93,22 @@ nav .btn-gradient { margin-left: auto; padding: 9px 16px; font-size: 14px; }
   font-size: 15px; font-weight: 600; color: var(--text);
 }
 .live-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: #3ecf6e; }
+.registered-count {
+  display: inline-flex; align-items: center; gap: 8px; margin: -24px 0 40px;
+  font-size: 15px; line-height: 1; color: var(--muted); animation: count-in .6s ease-out both;
+}
+.registered-count b { color: var(--text); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.registered-count .rc-emoji { margin-left: -2px; font-size: 16px; }
+.pulse-dot { position: relative; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: #3ecf6e; }
+.pulse-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #3ecf6e;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@keyframes pulse-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+@keyframes count-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .registered-count, .pulse-dot::after { animation: none; }
+}
 .join-note a { color: var(--accent); font-weight: 600; }
 
 section {
@@ -284,3 +300,6 @@ section[id], h2[id] { scroll-margin-top: 88px; }
   .lightbox-figure img { max-height: calc(100dvh - 190px); }
 }
 @media (prefers-reduced-motion: reduce) { .lightbox, .lightbox-figure img { animation: none; } }
+
+.captcha-box { margin: 0 0 4px; min-height: 65px; }
+.captcha-fail { font-size: 13px; color: var(--danger); margin-top: 6px; }

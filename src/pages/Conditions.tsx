@@ -20,6 +20,10 @@ export default function Conditions() {
             <ul>
                 <li><b>IP adresu a technické údaje požadavku</b> (čas, navštívená adresa, typ prohlížeče) - server je automaticky zapisuje do svých záznamů (logů). Slouží jen k ochraně proti útokům a zneužití a k řešení technických problémů.</li>
             </ul>
+            <p><b>Při přihlášení, obnově hesla a zápisu do bety</b> (ochrana proti botům):</p>
+            <ul>
+                <li><b>Ověření, že nejste robot</b> - formuláře chrání služba <b>Cloudflare Turnstile</b>. Ta k ověření zpracovává vaši IP adresu, údaje o prohlížeči a zařízení a technické signály z ověřovacího okénka. My od ní dostaneme jen výsledek (prošlo/neprošlo) a nic dalšího si z ověření neukládáme.</li>
+            </ul>
             <p><b>Při zápisu do beta programu</b> (formulář na webu):</p>
             <ul>
                 <li><b>E-mail</b> - abychom vám mohli poslat potvrzení a pozvánku do aplikace.</li>
@@ -50,7 +54,7 @@ export default function Conditions() {
             <ul>
                 <li><b>Souhlas (čl. 6(1)(a) GDPR)</b> - zasílání e-mailů s novinkami (jen pokud jste ho zaškrtli).</li>
                 <li><b>Plnění smlouvy (čl. 6(1)(b) GDPR)</b> - zápis do bety a zaslání pozvánky, provoz účtu, přihlášení, posílání zpráv, zobrazení stavu přátelům a dobrovolně nahrané profilové fotky, bannery a ikony chatů.</li>
-                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy, omezení počtu požadavků, záznamy o činnosti účtu), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
+                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy, omezení počtu požadavků, ověření proti botům, záznamy o činnosti účtu), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
             </ul>
 
             <h3>2.3 Doba uchování vašich dat</h3>
@@ -68,8 +72,9 @@ export default function Conditions() {
             <p>V případě beta testu budou data smazána také tehdy, pokud se aplikace dočká oficiálního vydání. O tom vás dostatečně předem upozorníme e-mailem nebo přímo v aplikaci.</p>
 
             <h3>2.4 Kdo má k údajům přístup?</h3>
-            <p>K údajům májí přístup pouze někteří členové našeho týmu. Zejména se jedná o hlavního vývojáře a správce sítě. Údaje (včetně nahraných obrázků) jsou uloženy na našich serverech v ČR. Výjimkou jsou e-maily, které pro nás jako zpracovatelé podle čl. 28 GDPR zajišťují externí poskytovatelé:</p>
+            <p>K údajům májí přístup pouze někteří členové našeho týmu. Zejména se jedná o hlavního vývojáře a správce sítě. Údaje (včetně nahraných obrázků) jsou uloženy na našich serverech v ČR. Výjimkou jsou služby, které pro nás jako zpracovatelé podle čl. 28 GDPR zajišťují externí poskytovatelé:</p>
             <ul>
+                <li><b>Cloudflare</b> - službou Turnstile ověřuje, že přihlášení, obnovu hesla a zápis do bety neodesílá robot. Zpracovává IP adresu a technické údaje o prohlížeči a zařízení, a to jen pro účely ochrany proti botům, ne pro reklamu ani sledování.</li>
                 <li><b>Mailgun</b> - odesílá automatické e-maily (potvrzení zápisu, pozvánky, obnova hesla, potvrzení e-mailu). Dostává jen adresu příjemce a obsah e-mailu.</li>
                 <li><b>Seznam.cz</b> - provozuje naši schránku podpory {SUPPORT_EMAIL}. Ukládá e-maily, které nám pošlete, a naše odpovědi.</li>
             </ul>
@@ -99,7 +104,7 @@ export default function Conditions() {
                 <li><b>Šifrované spojení</b> - veškerá komunikace s webem i aplikací probíhá přes HTTPS a zabezpečený WebSocket.</li>
                 <li><b>Šifrované ukládání</b> - zprávy, názvy chatů, textový status, záznamy o činnosti účtu a údaje v jednorázových odkazech ukládáme na serveru šifrovaně.</li>
                 <li><b>Hesla</b> - ukládáme jen jako hash.</li>
-                <li><b>Ochrana proti zneužití</b> - omezení počtu požadavků (rate limiting) a jednorázové odkazy s krátkou platností.</li>
+                <li><b>Ochrana proti zneužití</b> - omezení počtu požadavků (rate limiting), ověření proti botům u přihlášení, obnovy hesla a zápisu do bety (Cloudflare Turnstile) a jednorázové odkazy s krátkou platností.</li>
             </ul>
             <p>Zprávy <b>nejsou</b> šifrované end-to-end. Server je musí umět dešifrovat, aby je mohl doručit druhé straně. <b>Proto do chatu nepište hesla ani jiné citlivé údaje.</b></p>
             <p>Nikdo vám nemůže zaručit 100% bezpečí, a tedy ani my ne. Pokud zjistíme únik osobních údajů, který by pro vás mohl představovat vysoké riziko, budeme vás bez zbytečného odkladu informovat.</p>
@@ -111,10 +116,11 @@ export default function Conditions() {
                 <li><b>Session storage</b> - přihlašovací token a základní údaje vašeho profilu pro aktuální relaci (data jsou smazána po zavření prohlížeče).</li>
                 <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě“), zvolený motiv vzhledu, zda jste prošli průvodcem v aplikaci a seznam webů, u kterých jste zaškrtli, že se vás už nemáme ptát před otevřením odkazu. Data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení.</li>
             </ul>
+            <p>Při přihlášení, obnově hesla a zápisu do bety se ze serverů Cloudflare načítá ověřovací okénko Turnstile (viz 2.4). Slouží výhradně k ochraně proti botům, nepoužívá se ke sledování ani k reklamě.</p>
             <p>Webová stránka qero.chat sama nic neukládá. Úložiště v aplikaci je technicky nezbytné pro její fungování (§ 89 odst. 3 zákona o elektronických komunikacích), a proto k němu váš souhlas nepotřebujeme.</p>
 
             <h3>2.9 Předávání mimo EU</h3>
-            <p>Naše servery běží přímo v České republice. E-maily přes Mailgun odesíláme z jeho evropského regionu. Mailgun je ale součástí mezinárodní skupiny se zázemím i v USA, a pokud by k údajům došlo k přístupu mimo EU, děje se tak jen se zárukami podle kapitoly V GDPR (standardní smluvní doložky, případně rámec EU-USA pro ochranu osobních údajů). Schránka podpory u Seznam.cz je také v ČR. Jediná výjimka jsou náborové formuláře, které zpracovává společnost Google.</p>
+            <p>Naše servery běží přímo v České republice. E-maily přes Mailgun odesíláme z jeho evropského regionu. Mailgun je ale součástí mezinárodní skupiny se zázemím i v USA, a pokud by k údajům došlo k přístupu mimo EU, děje se tak jen se zárukami podle kapitoly V GDPR (standardní smluvní doložky, případně rámec EU-USA pro ochranu osobních údajů). Schránka podpory u Seznam.cz je také v ČR. Ověření proti botům zajišťuje Cloudflare, americká společnost s celosvětovou sítí serverů. Údaje z ověření tak mohou být zpracovány i mimo EU, a to se zárukami podle kapitoly V GDPR (rámec EU-USA pro ochranu osobních údajů, standardní smluvní doložky). Další výjimkou jsou náborové formuláře, které zpracovává společnost Google.</p>
 
             <h3>2.10 Přihlášky do týmu</h3>
             <p>Pokud se hlásíte do našeho týmu, vyplňujete formulář služby <b>Google Forms</b>. Zpracováváme jen to, co do přihlášky sami napíšete (např. jméno nebo přezdívku, kontakt, informace o zkušenostech a odkazy na ukázky práce).</p>
