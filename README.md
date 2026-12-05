@@ -41,8 +41,6 @@ npm install
 npm run dev
 ```
 
-Konfigurace je v souboru `.env.development` (pro build `.env.production`):
-
 | Proměnná | Popis |
 |---|---|
 | `VITE_API_BASE` | adresa backendu |
