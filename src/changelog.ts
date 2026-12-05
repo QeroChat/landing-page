@@ -21,6 +21,19 @@ export const AREA_LABELS: Record<ChangeArea, string> = {
 
 export const RELEASES: Release[] = [
     {
+        version: '1.1.0-beta',
+        date: '5. 12. 2026',
+        title: 'Odpovědi, aplikace na plochu a první vlna velkého updatu',
+        changes: [
+            { type: 'new', area: 'app', text: 'Na zprávy teď můžete <b>odpovídat</b>. Najedete na zprávu a klikněte na ↩️.' },
+            { type: 'new', area: 'app', text: 'QeroChat stránku si můžete <b>nainstalovat jako aplikaci</b> na počítač i mobil. V prohlížeči stačí kliknout na ikonu instalace, nebo na mobilu zvolit „Přidat na plochu“.' },
+            { type: 'new', area: 'app', text: 'Byly přidány směrovací odkazy, takže pokud otevřete chat, zůstane otevřený i po znovu načtení stránky. Přidáno díky: <span class="credit">@pavelkalas</span>' },
+            { type: 'new', area: 'app', text: 'Byl přidán ukazatel nepřečtených zpráv.' },
+            { type: 'fixed', area: 'app', text: 'Vaše zpráva se při pomalém připojení už na chvíli nezobrazí dvakrát.' },
+            { type: 'fixed', area: 'app', text: 'Zprávy, které jste si přečetli s otevřeným chatem, se po obnovení stránky už neukazují jako nepřečtené.' }
+        ],
+    },
+    {
         version: '1.0.1-beta',
         date: '30. 11. 2026',
         title: 'První Hotfix & Nové odznaky',
