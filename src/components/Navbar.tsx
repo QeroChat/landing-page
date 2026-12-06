@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { APP_URL } from '../config';
+import { APP_URL, WIKI_URL } from '../config';
 
 export default function Navbar() {
     const location = useLocation();
@@ -45,6 +45,7 @@ export default function Navbar() {
                     <a href="#team" onClick={close}>Team</a>
                     <a href="#faq" onClick={close}>FAQ</a>
                     <Link to="/changelog" onClick={close}>Changelog</Link>
+                    <a href={WIKI_URL} target="_blank" rel="noopener noreferrer" onClick={close}>Wiki ↗</a>
                 </div>
             ) : (
                 <Link to="/" style={{ marginLeft: 'auto', color: 'var(--muted)', fontWeight: 600, fontSize: 14 }}>
