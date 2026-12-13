@@ -43,6 +43,7 @@ export default function Conditions() {
                 <li><b>Stav a textový status</b> - slouží k oznámení přátelům, že jste online a mohou vám napsat. Pokud se vám nelíbí automatické přiřazování, můžete ho změnit např. na OFFLINE. Textový status je prvek pro upravitelnost vašeho profilu.</li>
                 <li><b>Vámi vytvořený obsah</b> - zprávy v chatech a názvy a ikony chatů, které jste vytvořili.</li>
                 <li><b>Přátelé, žádosti o přátelství a blokace</b> - aby aplikace věděla, s kým si můžete psát. Po registraci nebo přijetí pozvánky do bety vás automaticky přidáme do přátel s autorem projektu, abyste měli kam psát dotazy a nahlášení chyb.</li>
+                <li><b>Přihlášená zařízení</b> - ke každému přihlášení ukládáme čas přihlášení a poslední aktivity, volbu „Zapamatuj si mě“ a údaj o prohlížeči a systému (tzv. user agent). Slouží k bezpečnosti účtu: díky tomu vás nemusíme často odhlašovat, poznáme zneužitý přihlašovací token a v nastavení vám ukážeme, kde všude jste přihlášení, a dovolíme vám jednotlivá zařízení odhlásit.</li>
                 <li><b>Stav přečtení chatů</b> - kdy jste který chat naposledy otevřeli, abychom vám mohli ukázat počet nepřečtených zpráv.</li>
                 <li><b>Jednorázové odkazy</b> - pozvánka do bety, obnova hesla a potvrzení nového e-mailu. Ukládáme jen jejich otisk (hash), u změny e-mailu i novou adresu (šifrovaně).</li>
                 <li><b>Záznamy o činnosti účtu</b> - registrace, přihlášení, přijetí pozvánky, změna hesla nebo e-mailu (včetně původní a nové adresy), žádost o obnovu hesla, nahrání souboru a smazání účtu. Slouží k zabezpečení služby a řešení incidentů.</li>
@@ -54,7 +55,7 @@ export default function Conditions() {
             <ul>
                 <li><b>Souhlas (čl. 6(1)(a) GDPR)</b> - zasílání e-mailů s novinkami (jen pokud jste ho zaškrtli).</li>
                 <li><b>Plnění smlouvy (čl. 6(1)(b) GDPR)</b> - registrace a založení účtu, dříve zápis do bety a zaslání pozvánky, provoz účtu, přihlášení, posílání zpráv, zobrazení stavu přátelům a dobrovolně nahrané profilové fotky, bannery a ikony chatů.</li>
-                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy, omezení počtu požadavků, ověření proti botům, záznamy o činnosti účtu), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
+                <li><b>Oprávněný zájem (čl. 6(1)(f) GDPR)</b> - zajištění bezpečnosti webu a služby, prevence zneužití, technická údržba a ochrana před útoky (serverové záznamy, omezení počtu požadavků, ověření proti botům, záznamy o činnosti účtu, přihlášená zařízení), vyřizování vašich dotazů na podpoře a zachování smyslu konverzací ostatních uživatelů po smazání účtu (viz 2.3).</li>
             </ul>
 
             <h3>2.3 Doba uchování vašich dat</h3>
@@ -64,6 +65,7 @@ export default function Conditions() {
                 <li><b>Nahrané obrázky</b> (profilová fotka, banner, ikona chatu) - když je nahradíte, odstraníte nebo smažete účet či chat, smažeme je i z úložiště, zpravidla hned, nejpozději do 2 dnů. Stejně mažeme obrázky, které jste nahráli, ale nikde nepoužili.</li>
                 <li><b>Jednorázové odkazy</b> - platí 15 minut (obnova hesla), 30 minut (potvrzení e-mailu), nebo 7 dní (pozvánka) a po vypršení je do hodiny mažeme.</li>
                 <li><b>Záznamy o činnosti účtu</b> - automaticky mažeme po 90 dnech.</li>
+                <li><b>Přihlášená zařízení</b> - po dobu přihlášení (nejdéle 90 dní se „Zapamatuj si mě“, jinak 1 den; zařízení, které 30 dní nepoužijete, odhlásíme automaticky) a poté maximálně 8 dní, než je automaticky smažeme. To platí i po odhlášení zařízení nebo změně hesla.</li>
                 <li><b>Serverové záznamy (logy) s IP adresou</b> - automaticky mažeme po 14 dnech.</li>
                 <li><b>E-maily na podporu</b> - po dobu vyřízení žádosti a poté nejdéle 1 rok (kdyby se problém opakoval).</li>
                 <li><b>Zálohy</b> - běží v rotaci, to znamená, že se staré zálohy postupně nahrazují za nové. Doba rotace je aktuálně 4 dny.</li>
@@ -76,7 +78,7 @@ export default function Conditions() {
             <ul>
                 <li><b>Cloudflare</b> - službou Turnstile ověřuje, že registraci, přihlášení a obnovu hesla neodesílá robot. Zpracovává IP adresu a technické údaje o prohlížeči a zařízení, a to jen pro účely ochrany proti botům, ne pro reklamu ani sledování.</li>
                 <li><b>Mailgun</b> - odesílá automatické e-maily (pozvánky, obnova hesla, potvrzení e-mailu, dříve i potvrzení zápisu do bety). Dostává jen adresu příjemce a obsah e-mailu.</li>
-                <li><b>Seznam.cz</b> - provozuje naši schránku podpory {SUPPORT_EMAIL}. Ukládá e-maily, které nám pošlete, a naše odpovědi.</li>
+                <li><b>Seznam.cz</b> - provozuje naši schránku podpory {SUPPORT_EMAIL}. Ukládá e-maily, které nám pošlete a naše odpovědi.</li>
             </ul>
             <p>Ostatní uživatelé vidí jen to, co je potřeba pro správné fungování aplikace: vaši přezdívku, fotku, banner, odznaky, stav a status vidí přátelé, zprávy vidí jen účastníci daného chatu. Váš e-mail ostatním uživatelům nezobrazujeme a nikdo vás podle něj v aplikaci nemůže vyhledat.</p>
             <p>Další výjimkou jsou přihlášky do týmu, které sbíráme přes Google Forms (viz 2.10).</p>
@@ -102,8 +104,9 @@ export default function Conditions() {
             <h3>2.7 Zabezpečení</h3>
             <ul>
                 <li><b>Šifrované spojení</b> - veškerá komunikace s webem i aplikací probíhá přes HTTPS a zabezpečený WebSocket.</li>
-                <li><b>Šifrované ukládání</b> - zprávy, názvy chatů, textový status, záznamy o činnosti účtu a údaje v jednorázových odkazech ukládáme na serveru šifrovaně.</li>
+                <li><b>Šifrované ukládání</b> - zprávy, názvy chatů, textový status, záznamy o činnosti účtu, údaje o prohlížeči a systému u přihlášených zařízení a údaje v jednorázových odkazech ukládáme na serveru šifrovaně.</li>
                 <li><b>Hesla</b> - ukládáme jen jako hash.</li>
+                <li><b>Přihlášení</b> - přihlašovací token platí krátce a aplikace ho průběžně obnovuje. Pokud by někdo použil starší, už vyměněný token, přihlášení na daném zařízení zrušíme. Změna hesla odhlásí všechna ostatní zařízení, obnova hesla přes e-mail odhlásí úplně všechna.</li>
                 <li><b>Ochrana proti zneužití</b> - omezení počtu požadavků (rate limiting), ověření proti botům u přihlášení, obnovy hesla a zápisu do bety (Cloudflare Turnstile) a jednorázové odkazy s krátkou platností.</li>
             </ul>
             <p>Zprávy <b>nejsou</b> šifrované end-to-end. Server je musí umět dešifrovat, aby je mohl doručit druhé straně. <b>Proto do chatu nepište hesla ani jiné citlivé údaje.</b></p>
@@ -113,7 +116,7 @@ export default function Conditions() {
             <p>Naše služby neobsahují žádné cookies třetí strany pro monitorování návštěvnosti, nebo zobrazování reklam.</p>
             <p>Pro fungování aplikace využíváme následující úložiště v prohlížeči:</p>
             <ul>
-                <li><b>Session storage</b> - přihlašovací token a základní údaje vašeho profilu pro aktuální relaci (data jsou smazána po zavření prohlížeče).</li>
+                <li><b>Session storage</b> - přihlašovací token a základní údaje vašeho profilu pro aktuální relaci (data jsou smazána po zavření prohlížeče). Token aplikace sama průběžně obnovuje.</li>
                 <li><b>Local storage</b> - přihlašovací token a základní údaje profilu (jen při volbě „Zapamatuj si mě“), zvolený motiv vzhledu, zda jste prošli průvodcem v aplikaci a seznam webů, u kterých jste zaškrtli, že se vás už nemáme ptát před otevřením odkazu. Data přetrvávají i po zavření prohlížeče, token a profil smaže odhlášení.</li>
             </ul>
             <p>Při přihlášení, obnově hesla a zápisu do bety se ze serverů Cloudflare načítá ověřovací okénko Turnstile (viz 2.4). Slouží výhradně k ochraně proti botům, nepoužívá se ke sledování ani k reklamě.</p>

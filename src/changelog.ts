@@ -21,6 +21,15 @@ export const AREA_LABELS: Record<ChangeArea, string> = {
 
 export const RELEASES: Release[] = [
     {
+        version: '1.1.3-beta',
+        date: '13. 12. 2026',
+        title: 'Nový systém zapamatování uživatele',
+        changes: [
+            { type: 'new', area: 'app', text: 'Nově si vám systém <b>pamatuje až 90 dní</b>, takže vás nebude každý den odhlašovat.' },
+            { type: 'new', area: 'app', text: 'V nastavení vidíte všechny své zařízení a můžete je případně odhlásit. Při neaktivitě 30 dní se odhlásí sami.' }
+        ],
+    },
+    {
         version: '1.1.2-beta',
         date: '13. 12. 2026',
         title: 'Otevřená registrace',
