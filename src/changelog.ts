@@ -21,6 +21,14 @@ export const AREA_LABELS: Record<ChangeArea, string> = {
 
 export const RELEASES: Release[] = [
     {
+        version: '1.1.2-beta',
+        date: '13. 12. 2026',
+        title: 'Otevřená registrace',
+        changes: [
+            { type: 'new', area: 'app', text: 'Do QeroChatu se teď můžete <b>rovnou zaregistrovat</b>, bez čekání na pozvánku. Stačí jméno, e-mail a heslo.' }
+        ],
+    },
+    {
         version: '1.1.0-beta',
         date: '5. 12. 2026',
         title: 'Odpovědi, aplikace na plochu a první vlna velkého updatu',
