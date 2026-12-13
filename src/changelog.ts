@@ -25,8 +25,8 @@ export const RELEASES: Release[] = [
         date: '13. 12. 2026',
         title: 'Nový systém zapamatování uživatele',
         changes: [
-            { type: 'new', area: 'app', text: 'Nově si vám systém <b>pamatuje až 90 dní</b>, takže vás nebude každý den odhlašovat.' },
-            { type: 'new', area: 'app', text: 'V nastavení vidíte všechny své zařízení a můžete je případně odhlásit. Při neaktivitě 30 dní se odhlásí sami.' }
+            { type: 'new', area: 'app', text: 'Nově si vás systém <b>pamatuje až 90 dní</b>, takže vás nebude každý den odhlašovat. <b>Je potřeba se znovu přihlásit!</b>' },
+            { type: 'new', area: 'app', text: 'V nastavení vidíte všechny své zařízení a můžete je případně odhlásit. Při neaktivitě 30 dní se sami smažou.' }
         ],
     },
     {
