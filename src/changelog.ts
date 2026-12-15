@@ -21,6 +21,15 @@ export const AREA_LABELS: Record<ChangeArea, string> = {
 
 export const RELEASES: Release[] = [
     {
+        version: '1.1.4-beta',
+        date: '15.12. 2026',
+        title: 'Hot fix #2',
+        changes: [
+            { type: 'improved', area: 'app', text: 'Stav Online je <b>teď zelený</b>, aby se nepletl s Nerušit.' },
+            { type: 'fixed', area: 'app', text: 'Nové zprávy zase chodí hned i po obnovení stránky.' }
+        ],
+    },
+    {
         version: '1.1.3-beta',
         date: '13. 12. 2026',
         title: 'Nový systém zapamatování uživatele',
